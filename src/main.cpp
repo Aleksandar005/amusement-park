@@ -3,10 +3,11 @@
 #include <GLFW/glfw3.h>
 #include <cstdio>
 #include <cmath>
+#include <glm/gtc/matrix_transform.hpp>
 #include "shader.h"
 #include "mesh.h"
 #include "camera.h"
-#include <glm/gtc/matrix_transform.hpp>
+#include "carousel.h"
 
 static void on_glfw_error(int code, const char* message) {
     printf("GLFW error %d: %s\n", code, message);
@@ -48,6 +49,10 @@ int main() {
     Mesh cube;
     cube.create_cube();
     Camera camera;
+    camera.target = glm::vec3(0.0f, 1.0f, 0.0f);
+
+    Carousel carousel(glm::vec3(0.0f, -0.5f, 0.0f));
+    float last_time = (float)glfwGetTime();
 
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_CULL_FACE);
@@ -64,8 +69,13 @@ int main() {
         glClearColor(0.53f, 0.81f, 0.92f, 1.0f); // sky blue
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        // Camera slowly circles around the cube
         float time = (float)glfwGetTime();
+        float delta_time = time - last_time;
+        last_time = time;
+
+        carousel.update(delta_time);
+
+        // Camera slowly circles around the park
         camera.position = glm::vec3(9.0f * sin(time * 0.2f), 4.0f, 9.0f * cos(time * 0.2f));
 
         shader.use();
@@ -81,27 +91,7 @@ int main() {
         shader.set_vec3("uColor", glm::vec3(0.3f, 0.7f, 0.3f));
         cube.draw();
 
-        // Pillar in the middle: stretched up, then lifted so it stands on the ground
-        glm::mat4 pillar = glm::translate(identity, glm::vec3(0.0f, 0.5f, 0.0f));
-        pillar = glm::scale(pillar, glm::vec3(0.3f, 2.0f, 0.3f));
-        shader.set_mat4("uModel", pillar);
-        shader.set_vec3("uColor", glm::vec3(0.9f, 0.9f, 0.9f));
-        cube.draw();
-
-        // T * R: spins in place
-        glm::mat4 spinning = glm::translate(identity, glm::vec3(3.5f, 0.0f, 3.5f));
-        spinning = glm::rotate(spinning, time, glm::vec3(0.0f, 1.0f, 0.0f));
-        shader.set_mat4("uModel", spinning);
-        shader.set_vec3("uColor", glm::vec3(1.0f, 0.5f, 0.2f));
-        cube.draw();
-
-        // R * T: circles around the pillar
-        glm::mat4 orbiting = glm::rotate(identity, time, glm::vec3(0.0f, 1.0f, 0.0f));
-        orbiting = glm::translate(orbiting, glm::vec3(2.0f, 0.0f, 0.0f));
-        orbiting = glm::scale(orbiting, glm::vec3(0.5f));
-        shader.set_mat4("uModel", orbiting);
-        shader.set_vec3("uColor", glm::vec3(0.9f, 0.2f, 0.2f));
-        cube.draw();
+        carousel.draw(shader, cube);
 
         glfwSwapBuffers(window);
     }
