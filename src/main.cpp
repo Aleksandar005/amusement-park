@@ -5,6 +5,7 @@
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <cmath>
 
 using namespace std;
 
@@ -164,6 +165,19 @@ int main() {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         glUseProgram(program);
+
+        // Camera slowly circler around the cube
+        float time = (float)glfwGetTime();
+        float camera_x = 3.0f * sin(time * 0.5f);
+        float camera_z = 3.0f * cos(time * 0.5f);
+
+        glUniform3f(glGetUniformLocation(program, "uCameraPosition"), camera_x, 1.5f, camera_z);
+        glUniform3f(glGetUniformLocation(program, "uCameraTarget"), 0.0f, 0.0f, 0.0f);
+        glUniform1f(glGetUniformLocation(program, "uAspect"), (float)width/height);
+        glUniform1f(glGetUniformLocation(program, "uNear"), 0.1f);
+        glUniform1f(glGetUniformLocation(program, "uFar"), 100.0f);
+        glUniform1f(glGetUniformLocation(program, "uFocalLength"), 1.5f);
+
         glBindVertexArray(vao);
         for (int face = 0; face < 6; face++) {
             glUniform3fv(color_location, 1, face_colors[face]);
