@@ -101,22 +101,55 @@ int main() {
 
     GLuint program = create_program("basic.vert", "basic.frag");
 
+    // Cube corners: x, y, z
     float vertices[] = {
-        -0.5f, -.05f, 0.0f,
-        0.5f, -0.5f, 0.0f,
-        0.0f, 0.5f, 0.0f,
+        -0.5f, -0.5f,  0.5f,  // 0 front bottom left
+         0.5f, -0.5f,  0.5f,  // 1 front bottom right
+         0.5f,  0.5f,  0.5f,  // 2 front top right
+        -0.5f,  0.5f,  0.5f,  // 3 front top left
+        -0.5f, -0.5f, -0.5f,  // 4 back bottom left
+         0.5f, -0.5f, -0.5f,  // 5 back bottom right
+         0.5f,  0.5f, -0.5f,  // 6 back top right
+        -0.5f,  0.5f, -0.5f   // 7 back top left
     };
 
-    GLuint vao, vbo;
+    // Two triangles per face, counter-clockwise when looking at the face from outside
+    unsigned int indices[] = {
+        0, 1, 2,  0, 2, 3,  // front
+        5, 4, 7,  5, 7, 6,  // back
+        4, 0, 3,  4, 3, 7,  // left
+        1, 5, 6,  1, 6, 2,  // right
+        3, 2, 6,  3, 6, 7,  // top
+        4, 5, 1,  4, 1, 0   // bottom
+    };
+
+    float face_colors[6][3] = {
+        {1.0f, 0.5f, 0.2f},  // front - orange
+        {0.6f, 0.2f, 0.8f},  // back - purple
+        {0.2f, 0.7f, 0.3f},  // left - green
+        {0.9f, 0.2f, 0.2f},  // right - red
+        {1.0f, 0.9f, 0.3f},  // top - yellow
+        {0.2f, 0.4f, 0.9f}   // bottom - blue
+    };
+
+    GLuint vao, vbo, ebo;
     glGenVertexArrays(1, &vao);
     glGenBuffers(1, &vbo);
+    glGenBuffers(1, &ebo);
 
     glBindVertexArray(vao);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
     glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
 
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
+
+    GLint color_location = glGetUniformLocation(program, "uColor");
+
+    glEnable(GL_DEPTH_TEST);
+    glEnable(GL_CULL_FACE);
 
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
@@ -128,17 +161,21 @@ int main() {
         glfwGetFramebufferSize(window, &width, &height);
         glViewport(0, 0, width, height);
         glClearColor(0.53f, 0.81f, 0.92f, 1.0f); // sky blue
-        glClear(GL_COLOR_BUFFER_BIT);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         glUseProgram(program);
         glBindVertexArray(vao);
-        glDrawArrays(GL_TRIANGLES, 0, 3);
+        for (int face = 0; face < 6; face++) {
+            glUniform3fv(color_location, 1, face_colors[face]);
+            glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, (void*)(face * 6 * sizeof(unsigned int)));
+        }
 
         glfwSwapBuffers(window);
     }
 
     glDeleteBuffers(1, &vbo);
     glDeleteVertexArrays(1, &vao);
+    glDeleteBuffers(1, &ebo);
     glDeleteProgram(program);
     glfwDestroyWindow(window);
     glfwTerminate();
