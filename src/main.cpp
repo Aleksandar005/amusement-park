@@ -6,6 +6,9 @@
 #include <sstream>
 #include <string>
 #include <cmath>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 using namespace std;
 
@@ -171,12 +174,18 @@ int main() {
         float camera_x = 3.0f * sin(time * 0.5f);
         float camera_z = 3.0f * cos(time * 0.5f);
 
-        glUniform3f(glGetUniformLocation(program, "uCameraPosition"), camera_x, 1.5f, camera_z);
-        glUniform3f(glGetUniformLocation(program, "uCameraTarget"), 0.0f, 0.0f, 0.0f);
-        glUniform1f(glGetUniformLocation(program, "uAspect"), (float)width/height);
-        glUniform1f(glGetUniformLocation(program, "uNear"), 0.1f);
-        glUniform1f(glGetUniformLocation(program, "uFar"), 100.0f);
-        glUniform1f(glGetUniformLocation(program, "uFocalLength"), 1.5f);
+        glm::vec3 camera_position(camera_x, 1.5f, camera_z);
+        glm::vec3 camera_target(0.0f, 0.0f, 0.0f);
+        glm::vec3 world_up(0.0f, 1.0f, 0.0f);
+
+        glm::mat4 model(1.0f); // identity
+        glm::mat4 view = glm::lookAt(camera_position, camera_target, world_up);
+        glm::mat4 projection = glm::perspective(glm::radians(60.0f), (float)width / height, 0.1f, 100.0f);
+
+        glUniformMatrix4fv(glGetUniformLocation(program, "uModel"), 1, GL_FALSE, glm::value_ptr(model));
+        glUniformMatrix4fv(glGetUniformLocation(program, "uView"), 1, GL_FALSE, glm::value_ptr(view));
+        glUniformMatrix4fv(glGetUniformLocation(program, "uProjection"), 1, GL_FALSE, glm::value_ptr(projection));
+
 
         glBindVertexArray(vao);
         for (int face = 0; face < 6; face++) {
