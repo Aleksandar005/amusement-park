@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.16)
+project(AmusementPark LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# GLFW: build only the library, skip docs, tests and examples
+set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
+set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
+add_subdirectory(external/glfw)
+
+# GLAD: loads OpenGL 3.3 functions at runtime
+add_library(glad STATIC external/glad/src/gl.c)
+target_include_directories(glad PUBLIC external/glad/include)
+
+add_executable(amusement_park
+        src/main.cpp)
+
+# GLM and stb are header-only, so we only add their include paths
+target_include_directories(amusement_park PRIVATE src external/glm external/stb)
+target_link_libraries(amusement_park PRIVATE glfw glad ${CMAKE_DL_LIBS})
+
+target_compile_definitions(amusement_park PRIVATE
+        SHADER_DIR="${CMAKE_CURRENT_SOURCE_DIR}/shaders")

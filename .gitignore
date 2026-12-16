@@ -1,0 +1,9 @@
+# Build output (executables must not be submitted)
+cmake-build-*/
+build/
+
+# CLion settings
+.idea/
+
+# macOS
+.DS_Store
