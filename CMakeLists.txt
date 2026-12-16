@@ -17,7 +17,10 @@ add_library(glad STATIC external/glad/src/gl.c)
 target_include_directories(glad PUBLIC external/glad/include)
 
 add_executable(amusement_park
-        src/main.cpp)
+        src/main.cpp
+        src/shader.cpp
+        src/mesh.cpp
+        src/camera.cpp)
 
 # GLM and stb are header-only, so we only add their include paths
 target_include_directories(amusement_park PRIVATE src external/glm external/stb)
