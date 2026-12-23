@@ -1,8 +1,13 @@
 #include "mesh.h"
+#include <tiny_obj_loader.h>
+#include <cstdio>
+#include <string>
+
+using namespace std;
 
 void Mesh::create_cube() {
     // Every face has its own 4 corners, because UV is different on each face
-    float vertices[] = {
+    vector<float> vertices = {
         // x, y, z            u, v
         // front
         -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
@@ -37,7 +42,7 @@ void Mesh::create_cube() {
     };
 
     // Two triangles per face, counter-clockwise when looking at the face from outside
-    unsigned int indices[] = {
+    vector<unsigned int> indices = {
          0,  1,  2,   0,  2,  3,  // front
          4,  5,  6,   4,  6,  7,  // back
          8,  9, 10,   8, 10, 11,  // left
@@ -45,7 +50,45 @@ void Mesh::create_cube() {
         16, 17, 18,  16, 18, 19,  // top
         20, 21, 22,  20, 22, 23   // bottom
     };
-    index_count = 36;
+
+    upload(vertices, indices);
+}
+
+void Mesh::load_obj(const char* filename) {
+    string path = string(ASSET_DIR) + "/models/" + filename;
+
+    tinyobj::attrib_t attrib; // all positions and UVs from the file
+    vector<tinyobj::shape_t> shapes;
+    vector<tinyobj::material_t> materials;
+    string warning, error;
+    if (!tinyobj::LoadObj(&attrib, &shapes, &materials, &warning, &error, path.c_str())) {
+        printf("Can't open model: %s\n%s\n", path.c_str(), error.c_str());
+        return;
+    }
+
+    vector<float> vertices;
+    vector<unsigned int> indices;
+
+    for (const tinyobj::shape_t& shape : shapes) {
+        for (const tinyobj::index_t& index : shape.mesh.indices) {
+            int p = 3 * index.vertex_index;
+            int t = 2 * index.texcoord_index;
+
+            indices.push_back(vertices.size() / 5);
+
+            vertices.push_back(attrib.vertices[p]);
+            vertices.push_back(attrib.vertices[p + 1]);
+            vertices.push_back(attrib.vertices[p + 2]);
+            vertices.push_back(attrib.texcoords[t]);
+            vertices.push_back(attrib.texcoords[t + 1]);
+        }
+    }
+
+    upload(vertices, indices);
+}
+
+void Mesh::upload(const vector<float>& vertices, const vector<unsigned int>& indices) {
+    index_count = indices.size();
 
     glGenVertexArrays(1, &vao);
     glGenBuffers(1, &vbo);
@@ -53,9 +96,9 @@ void Mesh::create_cube() {
 
     glBindVertexArray(vao);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), vertices.data(), GL_STATIC_DRAW);
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int), indices.data(), GL_STATIC_DRAW);
 
     // Position: first 3 floats of every vertex
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)0);

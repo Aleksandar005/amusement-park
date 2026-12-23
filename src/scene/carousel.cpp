@@ -6,6 +6,7 @@ static const int SEAT_COUNT = 6;
 static const float SEAT_RADIUS = 1.5f; // distance from the center
 static const float SEAT_HEIGHT = 1.0f;
 static const float BOB_HEIGHT = 0.25f; // how far seats move up and down
+static const float HORSE_SIZE = 1.2f; // length from nose to tail
 static const glm::vec3 UP(0.0f, 1.0f, 0.0f);
 
 Carousel::Carousel(glm::vec3 position) {
@@ -14,6 +15,8 @@ Carousel::Carousel(glm::vec3 position) {
     wood.load("wood.png");
     roof_stripes.load("roof.png");
     pillar_stripes.load("pillar.png");
+    horse.load_obj("horse.obj");
+    horse_colors.load("horse.png");
 }
 
 void Carousel::update(float delta_time) {
@@ -39,6 +42,8 @@ void Carousel::destroy() {
     wood.destroy();
     roof_stripes.destroy();
     pillar_stripes.destroy();
+    horse.destroy();
+    horse_colors.destroy();
 }
 
 void Carousel::draw_pillar(const Shader& shader, const Mesh& cube, const glm::mat4& base) const {
@@ -58,12 +63,6 @@ void Carousel::draw_platform_and_roof(const Shader& shader, const Mesh& cube, co
 }
 
 void Carousel::draw_seat(const Shader& shader, const Mesh& cube, const glm::mat4& rotor, int index) const {
-    glm::vec3 colors[3] = {
-        glm::vec3(1.0f, 0.9f, 0.3f),
-        glm::vec3(0.2f, 0.4f, 0.9f),
-        glm::vec3(0.3f, 0.8f, 0.4f)
-    };
-
     // Seats are evenly spread around the circle
     float seat_angle = glm::radians(360.0f / SEAT_COUNT * index);
     glm::mat4 arm = glm::rotate(rotor, seat_angle, UP);
@@ -73,9 +72,9 @@ void Carousel::draw_seat(const Shader& shader, const Mesh& cube, const glm::mat4
     pole = glm::scale(pole, glm::vec3(0.05f, 2.4f, 0.05f));
     cube.draw(shader, pole, glm::vec3(0.8f, 0.8f, 0.8f));
 
-    // Seat slides up and down the pole, every seat a bit out of step
+    // Horse slides up and down the pole, every horse a bit out of step
     float bob = BOB_HEIGHT * sin(angle * 3.0f + index);
     glm::mat4 seat = glm::translate(arm, glm::vec3(SEAT_RADIUS, SEAT_HEIGHT + bob, 0.0f));
-    seat = glm::scale(seat, glm::vec3(0.5f, 0.4f, 0.5f));
-    cube.draw(shader, seat, colors[index % 3]);
+    seat = glm::scale(seat, glm::vec3(HORSE_SIZE));
+    horse.draw(shader, seat, horse_colors, glm::vec2(1.0f, 1.0f));
 }

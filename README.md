@@ -21,3 +21,8 @@ Or open the folder in CLion and run the `amusement_park` target.
 - Mouse wheel - zoom
 - `W` `A` `S` `D` - move, `Q` / `E` - down / up
 - `1` `2` `3` `4` - prepared camera views
+
+## Credits
+
+- Carousel horse: [3moji 3D Library](https://3moji.org) by Jeremy Edelblut, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Converted to OBJ, pole removed, scaled and rotated.
+- Libraries: GLFW, GLAD, GLM, stb_image, tinyobjloader

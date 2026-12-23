@@ -25,10 +25,11 @@ add_executable(amusement_park
         src/scene/carousel.cpp
         src/scene/ground.cpp
         src/graphics/texture.cpp
-        src/graphics/stb_image.cpp)
+        src/graphics/stb_image.cpp
+        src/graphics/tiny_obj_loader.cpp)
 
 # GLM and stb are header-only, so we only add their include paths
-target_include_directories(amusement_park PRIVATE src external/glm external/stb)
+target_include_directories(amusement_park PRIVATE src external/glm external/stb external/tinyobjloader)
 target_link_libraries(amusement_park PRIVATE glfw glad ${CMAKE_DL_LIBS})
 
 target_compile_definitions(amusement_park PRIVATE
