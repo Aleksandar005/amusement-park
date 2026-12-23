@@ -13,6 +13,23 @@ static void on_glfw_error(int code, const char* message) {
     printf("GLFW error %d: %s\n", code, message);
 }
 
+static void move_camera(GLFWwindow* window, Camera& camera, float delta_time) {
+    float step = 60.0f * delta_time; // 60 degrees per second
+
+    if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS) {
+        camera.rotate(-step, 0.0f);
+    }
+    if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS) {
+        camera.rotate(step, 0.0f);
+    }
+    if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS) {
+        camera.rotate(0.0f, step);
+    }
+    if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS) {
+        camera.rotate(0.0f, -step);
+    }
+}
+
 int main() {
     glfwSetErrorCallback(on_glfw_error);
 
@@ -49,7 +66,6 @@ int main() {
     Mesh cube;
     cube.create_cube();
     Camera camera;
-    camera.target = glm::vec3(0.0f, 1.0f, 0.0f);
 
     Carousel carousel(glm::vec3(0.0f, -0.5f, 0.0f));
     float last_time = (float)glfwGetTime();
@@ -75,8 +91,7 @@ int main() {
 
         carousel.update(delta_time);
 
-        // Camera slowly circles around the park
-        camera.position = glm::vec3(9.0f * sin(time * 0.2f), 4.0f, 9.0f * cos(time * 0.2f));
+        move_camera(window, camera, delta_time);
 
         shader.use();
         shader.set_mat4("uView", camera.view_matrix());
