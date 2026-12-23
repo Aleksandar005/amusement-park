@@ -24,5 +24,5 @@ Or open the folder in CLion and run the `amusement_park` target.
 
 ## Credits
 
-- Carousel horse: [3moji 3D Library](https://3moji.org) by Jeremy Edelblut, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Converted to OBJ, pole removed, scaled and rotated.
+- Carousel horse: [3moji 3D Library](https://3moji.org) by Jeremy Edelblut, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Converted to OBJ, pole removed, scaled, rotated and recolored.
 - Libraries: GLFW, GLAD, GLM, stb_image, tinyobjloader

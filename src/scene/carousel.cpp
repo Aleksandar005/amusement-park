@@ -16,7 +16,9 @@ Carousel::Carousel(glm::vec3 position) {
     roof_stripes.load("roof.png");
     pillar_stripes.load("pillar.png");
     horse.load_obj("horse.obj");
-    horse_colors.load("horse.png");
+    horse_colors[0].load("horse.png");
+    horse_colors[1].load("horse_brown.png");
+    horse_colors[2].load("horse_black.png");
 }
 
 void Carousel::update(float delta_time) {
@@ -43,7 +45,9 @@ void Carousel::destroy() {
     roof_stripes.destroy();
     pillar_stripes.destroy();
     horse.destroy();
-    horse_colors.destroy();
+    for (Texture& texture : horse_colors) {
+        texture.destroy();
+    }
 }
 
 void Carousel::draw_pillar(const Shader& shader, const Mesh& cube, const glm::mat4& base) const {
@@ -76,5 +80,5 @@ void Carousel::draw_seat(const Shader& shader, const Mesh& cube, const glm::mat4
     float bob = BOB_HEIGHT * sin(angle * 3.0f + index);
     glm::mat4 seat = glm::translate(arm, glm::vec3(SEAT_RADIUS, SEAT_HEIGHT + bob, 0.0f));
     seat = glm::scale(seat, glm::vec3(HORSE_SIZE));
-    horse.draw(shader, seat, horse_colors, glm::vec2(1.0f, 1.0f));
+    horse.draw(shader, seat, horse_colors[index % 3], glm::vec2(1.0f, 1.0f));
 }

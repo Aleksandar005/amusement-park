@@ -21,7 +21,7 @@ private:
     Texture roof_stripes;
     Texture pillar_stripes;
     Mesh horse;
-    Texture horse_colors;
+    Texture horse_colors[3];
 
     void draw_pillar(const Shader& shader, const Mesh& cube, const glm::mat4& base) const;
     void draw_platform_and_roof(const Shader& shader, const Mesh& cube, const glm::mat4& rotor) const;
