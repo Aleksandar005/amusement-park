@@ -10,6 +10,10 @@ static const glm::vec3 UP(0.0f, 1.0f, 0.0f);
 
 Carousel::Carousel(glm::vec3 position) {
     this->position = position;
+
+    wood.load("wood.png");
+    roof_stripes.load("roof.png");
+    pillar_stripes.load("pillar.png");
 }
 
 void Carousel::update(float delta_time) {
@@ -31,20 +35,26 @@ void Carousel::draw(const Shader& shader, const Mesh& cube) const {
     }
 }
 
+void Carousel::destroy() {
+    wood.destroy();
+    roof_stripes.destroy();
+    pillar_stripes.destroy();
+}
+
 void Carousel::draw_pillar(const Shader& shader, const Mesh& cube, const glm::mat4& base) const {
     glm::mat4 pillar = glm::translate(base, glm::vec3(0.0f, 1.3f, 0.0f));
     pillar = glm::scale(pillar, glm::vec3(0.3f, 2.6f, 0.3f));
-    cube.draw(shader, pillar, glm::vec3(0.9f, 0.9f, 0.9f));
+    cube.draw(shader, pillar, pillar_stripes, glm::vec2(1.0f, 6.0f));
 }
 
 void Carousel::draw_platform_and_roof(const Shader& shader, const Mesh& cube, const glm::mat4& rotor) const {
     glm::mat4 platform = glm::translate(rotor, glm::vec3(0.0f, 0.1f, 0.0f));
     platform = glm::scale(platform, glm::vec3(4.0f, 0.2f, 4.0f));
-    cube.draw(shader, platform, glm::vec3(0.6f, 0.4f, 0.2f));
+    cube.draw(shader, platform, wood, glm::vec2(2.0f, 2.0f));
 
     glm::mat4 roof = glm::translate(rotor, glm::vec3(0.0f, 2.7f, 0.0f));
     roof = glm::scale(roof, glm::vec3(4.4f, 0.2f, 4.4f));
-    cube.draw(shader, roof, glm::vec3(0.9f, 0.2f, 0.2f));
+    cube.draw(shader, roof, roof_stripes, glm::vec2(6.0f, 1.0f));
 }
 
 void Carousel::draw_seat(const Shader& shader, const Mesh& cube, const glm::mat4& rotor, int index) const {

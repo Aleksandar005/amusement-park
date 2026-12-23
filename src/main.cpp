@@ -100,6 +100,7 @@ int main() {
         glfwSwapBuffers(window);
     }
 
+    carousel.destroy();
     ground.destroy();
     cube.destroy();
     shader.destroy();
