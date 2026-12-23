@@ -10,6 +10,7 @@ public:
     float fov = 60.0f; // vertical field of view in degrees
 
     void rotate(float yaw_change, float pitch_change);
+    void zoom(float amount);
 
     glm::vec3 position() const;
     glm::mat4 view_matrix() const;

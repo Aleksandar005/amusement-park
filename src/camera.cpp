@@ -10,6 +10,11 @@ void Camera::rotate(float yaw_change, float pitch_change) {
     pitch = glm::clamp(pitch, 5.0f, 85.0f);
 }
 
+void Camera::zoom(float amount) {
+    distance -= amount;
+    distance = glm::clamp(distance, 4.0f, 20.0f);
+}
+
 glm::vec3 Camera::position() const {
     float yaw_rad = glm::radians(yaw);
     float pitch_rad = glm::radians(pitch);

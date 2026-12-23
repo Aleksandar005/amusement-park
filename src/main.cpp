@@ -13,6 +13,33 @@ static void on_glfw_error(int code, const char* message) {
     printf("GLFW error %d: %s\n", code, message);
 }
 
+static float scroll_amount = 0.0f; // filled by GLFW when the wheel moves
+
+static void on_scroll(GLFWwindow* window, double x_offset, double y_offset) {
+    scroll_amount += (float)y_offset;
+}
+
+static void move_camera_with_mouse(GLFWwindow* window, Camera& camera) {
+    static double last_x = 0.0;
+    static double last_y = 0.0;
+
+    double x, y;
+    glfwGetCursorPos(window, &x, &y);
+
+    // Drag with the left button to look around
+    if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS) {
+        float dx = (float)(x - last_x);
+        float dy = (float)(y - last_y);
+        camera.rotate(-dx * 0.3f, dy * 0.3f); // 0.3 degrees per pixel
+    }
+
+    last_x = x;
+    last_y = y;
+
+    camera.zoom(scroll_amount * 0.5f);
+    scroll_amount = 0.0f;
+}
+
 static void move_camera(GLFWwindow* window, Camera& camera, float delta_time) {
     float step = 60.0f * delta_time; // 60 degrees per second
 
@@ -61,6 +88,7 @@ int main() {
     }
 
     glfwSwapInterval(1);
+    glfwSetScrollCallback(window, on_scroll);
 
     Shader shader("basic.vert", "basic.frag");
     Mesh cube;
@@ -92,6 +120,7 @@ int main() {
         carousel.update(delta_time);
 
         move_camera(window, camera, delta_time);
+        move_camera_with_mouse(window, camera);
 
         shader.use();
         shader.set_mat4("uView", camera.view_matrix());
