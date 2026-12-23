@@ -4,10 +4,10 @@
 #include <cstdio>
 #include <cmath>
 #include <glm/gtc/matrix_transform.hpp>
-#include "shader.h"
-#include "mesh.h"
-#include "camera.h"
-#include "carousel.h"
+#include "graphics/shader.h"
+#include "graphics/mesh.h"
+#include "graphics/camera.h"
+#include "scene/carousel.h"
 
 static void on_glfw_error(int code, const char* message) {
     printf("GLFW error %d: %s\n", code, message);

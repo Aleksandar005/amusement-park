@@ -1,7 +1,7 @@
 #pragma once
 #include <glm/glm.hpp>
-#include "shader.h"
-#include "mesh.h"
+#include "graphics/shader.h"
+#include "graphics/mesh.h"
 
 class Carousel {
 public:
