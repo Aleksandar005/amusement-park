@@ -10,6 +10,7 @@
 #include "scene/ground.h"
 #include "input/light_input.h"
 #include "scene/lighting.h"
+#include "scene/spotlights.h"
 
 static void on_glfw_error(int code, const char* message) {
     printf("GLFW error %d: %s\n", code, message);
@@ -64,6 +65,7 @@ int main() {
     Camera camera;
 
     Lighting lighting;
+    Spotlights spotlights;
     Ground ground;
     Carousel carousel(glm::vec3(0.0f, -0.5f, 0.0f));
     float last_time = (float)glfwGetTime();
@@ -83,7 +85,7 @@ int main() {
 
         // Update
         handle_camera_input(window, camera, delta_time);
-        handle_light_input(window, lighting);
+        handle_light_input(window, lighting, spotlights);
         lighting.update(delta_time);
         camera.update(delta_time);
         carousel.update(delta_time);
@@ -102,9 +104,11 @@ int main() {
         shader.set_vec3("uCameraPosition", camera.position());
         lighting.send_to(shader);
         carousel.send_lamps_to(shader);
+        spotlights.send_to(shader);
 
         ground.draw(shader, cube);
         carousel.draw(shader, cube);
+        spotlights.send_to(shader);
 
         glfwSwapBuffers(window);
     }
