@@ -13,4 +13,8 @@ public:
 
     void update(float delta_time);
     void draw(const Shader& shader, const Mesh& cube) const;
+private:
+    void draw_pillar(const Shader& shader, const Mesh& cube, const glm::mat4& base) const;
+    void draw_platform_and_roof(const Shader& shader, const Mesh& cube, const glm::mat4& rotor) const;
+    void draw_seat(const Shader& shader, const Mesh& cube, const glm::mat4& rotor, int index) const;
 };

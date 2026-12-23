@@ -37,8 +37,10 @@ void Mesh::create_cube() {
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
 }
+void Mesh::draw(const Shader& shader, const glm::mat4& model, const glm::vec3& color) const {
+    shader.set_mat4("uModel", model);
+    shader.set_vec3("uColor", color);
 
-void Mesh::draw() const {
     glBindVertexArray(vao);
     glDrawElements(GL_TRIANGLES, index_count, GL_UNSIGNED_INT, (void*)0);
 }

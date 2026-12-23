@@ -21,7 +21,9 @@ add_executable(amusement_park
         src/graphics/shader.cpp
         src/graphics/mesh.cpp
         src/graphics/camera.cpp
-        src/scene/carousel.cpp)
+        src/input/camera_input.cpp
+        src/scene/carousel.cpp
+        src/scene/ground.cpp)
 
 # GLM and stb are header-only, so we only add their include paths
 target_include_directories(amusement_park PRIVATE src external/glm external/stb)
