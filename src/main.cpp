@@ -55,6 +55,27 @@ static void move_camera(GLFWwindow* window, Camera& camera, float delta_time) {
     if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS) {
         camera.rotate(0.0f, -step);
     }
+
+    float move_step = 4.0f * delta_time; // 4 units per second
+
+    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) {
+        camera.move(move_step, 0.0f, 0.0f);
+    }
+    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) {
+        camera.move(-move_step, 0.0f, 0.0f);
+    }
+    if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) {
+        camera.move(0.0f, move_step, 0.0f);
+    }
+    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) {
+        camera.move(0.0f, -move_step, 0.0f);
+    }
+    if (glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS) {
+        camera.move(0.0f, 0.0f, move_step);
+    }
+    if (glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS) {
+        camera.move(0.0f, 0.0f, -move_step);
+    }
 }
 
 static void choose_view(GLFWwindow* window, Camera& camera) {

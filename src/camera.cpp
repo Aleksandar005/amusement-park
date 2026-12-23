@@ -15,7 +15,22 @@ void Camera::zoom(float amount) {
     goal_distance = glm::clamp(goal_distance, 4.0f, 20.0f);
 }
 
+void Camera::move(float forward, float right, float up) {
+    float yaw_rad = glm::radians(yaw);
+
+    // Directions along the ground, as seen from the camera
+    glm::vec3 forward_dir(-sin(yaw_rad), 0.0f, -cos(yaw_rad));
+    glm::vec3 right_dir(cos(yaw_rad), 0.0f, -sin(yaw_rad));
+
+    goal_target += forward_dir * forward + right_dir * right;
+    goal_target.y += up;
+
+    // Do not leave the scene
+    goal_target = glm::clamp(goal_target, glm::vec3(-5.0f, 0.5f, -5.0f), glm::vec3(5.0f, 4.0f, 5.0f));
+}
+
 void Camera::go_to(float new_yaw, float new_pitch, float new_distance) {
+    goal_target = glm::vec3(0.0f, 1.0f, 0.0f); // back to the carousel
     goal_yaw = new_yaw;
     goal_pitch = new_pitch;
     goal_distance = new_distance;
@@ -33,6 +48,7 @@ void Camera::update(float delta_time) {
     // Every frame cover a part of the remaining way
     float part = glm::min(6.0f * delta_time, 1.0f);
 
+    target += (goal_target - target) * part;
     yaw += (goal_yaw - yaw) * part;
     pitch += (goal_pitch - pitch) * part;
     distance += (goal_distance - distance) * part;

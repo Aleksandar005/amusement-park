@@ -11,6 +11,7 @@ public:
 
     void rotate(float yaw_change, float pitch_change);
     void zoom(float amount);
+    void move(float forward, float right, float up);
     void go_to(float new_yaw, float new_pitch, float new_distance);
     void update(float delta_time);
 
@@ -20,6 +21,7 @@ public:
 
 private:
     // Where the camera is heading, update() slowly moves it there
+    glm::vec3 goal_target = target;
     float goal_yaw = yaw;
     float goal_pitch = pitch;
     float goal_distance = distance;
