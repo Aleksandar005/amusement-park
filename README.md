@@ -22,6 +22,7 @@ Or open the folder in CLion and run the `amusement_park` target.
 - `W` `A` `S` `D` - move, `Q` / `E` - down / up
 - `1` `2` `3` `4` - prepared camera views
 - `N` - day / night
+- `L` - carousel lamps
 
 ## Credits
 

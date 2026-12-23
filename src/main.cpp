@@ -101,6 +101,7 @@ int main() {
         shader.set_mat4("uProjection", camera.projection_matrix((float)width / height));
         shader.set_vec3("uCameraPosition", camera.position());
         lighting.send_to(shader);
+        carousel.send_lamps_to(shader);
 
         ground.draw(shader, cube);
         carousel.draw(shader, cube);

@@ -13,21 +13,22 @@ uniform vec3 uAmbientColor;
 uniform vec3 uSunColor; // sun during the day, moon at night
 uniform vec3 uSunDirection; // from the surface to the sun
 
+const int LAMP_COUNT = 8;
+uniform vec3 uLampPositions[LAMP_COUNT];
+uniform vec3 uLampColor; // black when the lamps are off
+uniform bool uIsLamp; // true while drawing the lamps themselves
+
 const float diffuseStrength = 0.7;
 const float specularStrength = 0.3;
 const float shininess = 32.0;
+const float lampFalloff = 0.4; // bigger number, shorter reach
 
-void main() {
-    vec3 color = vColor;
-    if (uTextured) {
-        color *= texture(uImage, vUV).rgb;
-    }
-
+// Diffuse and specular part of one light, L goes from the surface to the light
+vec3 light_from(vec3 L, vec3 lightColor, vec3 color) {
     vec3 N = normalize(vNormal);
-    vec3 L = normalize(uSunDirection);
     vec3 V = normalize(uCameraPosition - vWorldPosition);
 
-    // Diffuse: stronger when the surface faces the sun
+    // Diffuse: stronger when the surface faces the light
     float diffuse = max(dot(N, L), 0.0);
 
     // Specular: strong when the reflected light goes into the camera
@@ -37,8 +38,33 @@ void main() {
         specular = pow(max(dot(R, V), 0.0), shininess);
     }
 
-    vec3 light = uAmbientColor + uSunColor * diffuseStrength * diffuse;
-    vec3 highlight = uSunColor * specularStrength * specular;
+    return lightColor * (color * diffuseStrength * diffuse + specularStrength * specular);
+}
 
-    fragColor = vec4(color * light + highlight, 1.0);
+vec3 light_from_lamp(vec3 lampPosition, vec3 color) {
+    vec3 toLamp = lampPosition - vWorldPosition;
+    float distance = length(toLamp);
+    float attenuation = 1.0 / (1.0 + lampFalloff * distance * distance);
+
+    return attenuation * light_from(normalize(toLamp), uLampColor, color);
+}
+
+void main() {
+    vec3 color = vColor;
+    if (uTextured) {
+        color *= texture(uImage, vUV).rgb;
+    }
+
+    vec3 result = color * uAmbientColor;
+    result += light_from(normalize(uSunDirection), uSunColor, color);
+    for (int i = 0; i < LAMP_COUNT; i++) {
+        result += light_from_lamp(uLampPositions[i], color);
+    }
+
+    // A lamp is bright on its own, no matter where the light comes from
+    if (uIsLamp) {
+        result += uLampColor;
+    }
+
+    fragColor = vec4(result, 1.0);
 }

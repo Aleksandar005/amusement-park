@@ -11,9 +11,14 @@ static const glm::vec3 NIGHT_SKY(0.02f, 0.03f, 0.08f);
 static const glm::vec3 NIGHT_AMBIENT(0.12f, 0.14f, 0.25f);
 static const glm::vec3 MOON_COLOR(0.25f, 0.3f, 0.5f);
 static const glm::vec3 MOON_DIRECTION(-0.6f, 0.7f, 0.4f);
+static const glm::vec3 LAMP_COLOR(1.0f, 0.75f, 0.4f); // warm yellow
 
 void Lighting::toggle_night() {
     is_night = !is_night;
+}
+
+void Lighting::toggle_lamps() {
+    lamps_on = !lamps_on;
 }
 
 void Lighting::update(float delta_time) {
@@ -33,4 +38,5 @@ void Lighting::send_to(const Shader& shader) const {
     shader.set_vec3("uAmbientColor", glm::mix(DAY_AMBIENT, NIGHT_AMBIENT, night));
     shader.set_vec3("uSunColor", glm::mix(SUN_COLOR, MOON_COLOR, night));
     shader.set_vec3("uSunDirection", glm::mix(SUN_DIRECTION, MOON_DIRECTION, night));
+    shader.set_vec3("uLampColor", lamps_on ? LAMP_COLOR : glm::vec3(0.0f));
 }

@@ -5,6 +5,7 @@
 class Lighting {
 public:
     void toggle_night();
+    void toggle_lamps();
     void update(float delta_time);
 
     glm::vec3 sky_color() const;
@@ -12,5 +13,6 @@ public:
 
 private:
     bool is_night = false;
+    bool lamps_on = false;
     float night = 0.0f; // 0 = day, 1 = night, in between while changing
 };
