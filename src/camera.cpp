@@ -3,16 +3,39 @@
 #include <cmath>
 
 void Camera::rotate(float yaw_change, float pitch_change) {
-    yaw += yaw_change;;
-    pitch += pitch_change;
+    goal_yaw += yaw_change;
+    goal_pitch += pitch_change;
 
     // Stay above the ground and never look straight down
-    pitch = glm::clamp(pitch, 5.0f, 85.0f);
+    goal_pitch = glm::clamp(goal_pitch, 5.0f, 85.0f);
 }
 
 void Camera::zoom(float amount) {
-    distance -= amount;
-    distance = glm::clamp(distance, 4.0f, 20.0f);
+    goal_distance -= amount;
+    goal_distance = glm::clamp(goal_distance, 4.0f, 20.0f);
+}
+
+void Camera::go_to(float new_yaw, float new_pitch, float new_distance) {
+    goal_yaw = new_yaw;
+    goal_pitch = new_pitch;
+    goal_distance = new_distance;
+
+    // Take the shorter way around the circle
+    while (yaw - goal_yaw > 180.0f) {
+        yaw -= 360.0f;
+    }
+    while (yaw - goal_yaw < -180.0f) {
+        yaw += 360.0f;
+    }
+}
+
+void Camera::update(float delta_time) {
+    // Every frame cover a part of the remaining way
+    float part = glm::min(6.0f * delta_time, 1.0f);
+
+    yaw += (goal_yaw - yaw) * part;
+    pitch += (goal_pitch - pitch) * part;
+    distance += (goal_distance - distance) * part;
 }
 
 glm::vec3 Camera::position() const {

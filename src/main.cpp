@@ -57,6 +57,21 @@ static void move_camera(GLFWwindow* window, Camera& camera, float delta_time) {
     }
 }
 
+static void choose_view(GLFWwindow* window, Camera& camera) {
+    if (glfwGetKey(window, GLFW_KEY_1) == GLFW_PRESS) {
+        camera.go_to(0.0f, 20.0f, 9.0f); // front
+    }
+    if (glfwGetKey(window, GLFW_KEY_2) == GLFW_PRESS) {
+        camera.go_to(90.0f, 5.0f, 5.5f); // close, seat height
+    }
+    if (glfwGetKey(window, GLFW_KEY_3) == GLFW_PRESS) {
+        camera.go_to(180.0f, 80.0f, 11.0f); // from above
+    }
+    if (glfwGetKey(window, GLFW_KEY_4) == GLFW_PRESS) {
+        camera.go_to(225.0f, 35.0f, 15.0f); // far away
+    }
+}
+
 int main() {
     glfwSetErrorCallback(on_glfw_error);
 
@@ -121,6 +136,8 @@ int main() {
 
         move_camera(window, camera, delta_time);
         move_camera_with_mouse(window, camera);
+        choose_view(window, camera);
+        camera.update(delta_time);
 
         shader.use();
         shader.set_mat4("uView", camera.view_matrix());

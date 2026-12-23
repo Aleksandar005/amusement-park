@@ -11,8 +11,16 @@ public:
 
     void rotate(float yaw_change, float pitch_change);
     void zoom(float amount);
+    void go_to(float new_yaw, float new_pitch, float new_distance);
+    void update(float delta_time);
 
     glm::vec3 position() const;
     glm::mat4 view_matrix() const;
     glm::mat4 projection_matrix(float aspect) const;
+
+private:
+    // Where the camera is heading, update() slowly moves it there
+    float goal_yaw = yaw;
+    float goal_pitch = pitch;
+    float goal_distance = distance;
 };
