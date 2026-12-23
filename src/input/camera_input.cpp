@@ -65,7 +65,7 @@ static void choose_view(GLFWwindow* window, Camera& camera) {
     if (is_pressed(window, GLFW_KEY_1)) camera.go_to(0.0f, 20.0f, 9.0f);    // front
     if (is_pressed(window, GLFW_KEY_2)) camera.go_to(90.0f, 5.0f, 5.5f);    // close, seat height
     if (is_pressed(window, GLFW_KEY_3)) camera.go_to(180.0f, 80.0f, 11.0f); // from above
-    if (is_pressed(window, GLFW_KEY_4)) camera.go_to(225.0f, 35.0f, 15.0f); // far away
+    if (is_pressed(window, GLFW_KEY_4)) camera.go_to(200.0f, 35.0f, 15.0f); // far away
 }
 
 void init_camera_input(GLFWwindow* window) {

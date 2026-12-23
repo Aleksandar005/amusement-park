@@ -6,9 +6,9 @@
 #include "graphics/mesh.h"
 #include "graphics/camera.h"
 #include "input/camera_input.h"
+#include "input/light_input.h"
 #include "scene/carousel.h"
 #include "scene/ground.h"
-#include "input/light_input.h"
 #include "scene/lighting.h"
 #include "scene/spotlights.h"
 
@@ -108,7 +108,7 @@ int main() {
 
         ground.draw(shader, cube);
         carousel.draw(shader, cube);
-        spotlights.send_to(shader);
+        spotlights.draw(shader, cube);
 
         glfwSwapBuffers(window);
     }
