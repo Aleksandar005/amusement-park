@@ -93,6 +93,8 @@ int main() {
         shader.use();
         shader.set_mat4("uView", camera.view_matrix());
         shader.set_mat4("uProjection", camera.projection_matrix((float)width / height));
+        shader.set_vec3("uCameraPosition", camera.position());
+        shader.set_vec3("uSunDirection", glm::vec3(0.5f, 0.8f, 0.6f)); // from the scene to the sun
 
         ground.draw(shader, cube);
         carousel.draw(shader, cube);
