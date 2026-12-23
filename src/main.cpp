@@ -8,6 +8,8 @@
 #include "input/camera_input.h"
 #include "scene/carousel.h"
 #include "scene/ground.h"
+#include "input/light_input.h"
+#include "scene/lighting.h"
 
 static void on_glfw_error(int code, const char* message) {
     printf("GLFW error %d: %s\n", code, message);
@@ -61,6 +63,7 @@ int main() {
     cube.create_cube();
     Camera camera;
 
+    Lighting lighting;
     Ground ground;
     Carousel carousel(glm::vec3(0.0f, -0.5f, 0.0f));
     float last_time = (float)glfwGetTime();
@@ -80,6 +83,8 @@ int main() {
 
         // Update
         handle_camera_input(window, camera, delta_time);
+        handle_light_input(window, lighting);
+        lighting.update(delta_time);
         camera.update(delta_time);
         carousel.update(delta_time);
 
@@ -87,14 +92,15 @@ int main() {
         int width, height;
         glfwGetFramebufferSize(window, &width, &height);
         glViewport(0, 0, width, height);
-        glClearColor(0.53f, 0.81f, 0.92f, 1.0f); // sky blue
+        glm::vec3 sky = lighting.sky_color();
+        glClearColor(sky.r, sky.g, sky.b, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         shader.use();
         shader.set_mat4("uView", camera.view_matrix());
         shader.set_mat4("uProjection", camera.projection_matrix((float)width / height));
         shader.set_vec3("uCameraPosition", camera.position());
-        shader.set_vec3("uSunDirection", glm::vec3(0.5f, 0.8f, 0.6f)); // from the scene to the sun
+        lighting.send_to(shader);
 
         ground.draw(shader, cube);
         carousel.draw(shader, cube);
