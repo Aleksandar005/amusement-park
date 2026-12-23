@@ -23,11 +23,14 @@ add_executable(amusement_park
         src/graphics/camera.cpp
         src/input/camera_input.cpp
         src/scene/carousel.cpp
-        src/scene/ground.cpp)
+        src/scene/ground.cpp
+        src/graphics/texture.cpp
+        src/graphics/stb_image.cpp)
 
 # GLM and stb are header-only, so we only add their include paths
 target_include_directories(amusement_park PRIVATE src external/glm external/stb)
 target_link_libraries(amusement_park PRIVATE glfw glad ${CMAKE_DL_LIBS})
 
 target_compile_definitions(amusement_park PRIVATE
-        SHADER_DIR="${CMAKE_CURRENT_SOURCE_DIR}/shaders")
+        SHADER_DIR="${CMAKE_CURRENT_SOURCE_DIR}/shaders"
+        ASSET_DIR="${CMAKE_CURRENT_SOURCE_DIR}/assets")

@@ -64,6 +64,14 @@ void Shader::use() const {
     glUseProgram(id);
 }
 
+void Shader::set_int(const char* name, int value) const {
+    glUniform1i(glGetUniformLocation(id, name), value);
+}
+
+void Shader::set_vec2(const char *name, const glm::vec2 &value) const {
+    glUniform2fv(glGetUniformLocation(id, name), 1, glm::value_ptr(value));
+}
+
 void Shader::set_vec3(const char* name, const glm::vec3& value) const {
     glUniform3fv(glGetUniformLocation(id, name), 1, glm::value_ptr(value));
 }
