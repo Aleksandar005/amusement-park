@@ -18,11 +18,15 @@ uniform vec3 uLampPositions[LAMP_COUNT];
 uniform vec3 uLampColor; // black when the lamps are off
 uniform bool uIsLamp; // true while drawing the lamps themselves
 
+const int STREET_LAMP_COUNT = 4;
+uniform vec3 uStreetLampPositions[STREET_LAMP_COUNT];
+uniform vec3 uStreetLampColor; // black during the day
+
 const int SPOT_COUNT = 4;
 uniform vec3 uSpotPositions[SPOT_COUNT];
 uniform vec3 uSpotDirections[SPOT_COUNT]; // where each spotlight looks
 uniform vec3 uSpotColors[SPOT_COUNT]; // black when they are off
-uniform vec3 uGlowColor; // for the glass of a spotlight
+uniform vec3 uGlowColor; // for the glass of spotlights and street lamps
 
 const float diffuseStrength = 0.7;
 const float specularStrength = 0.3;
@@ -50,12 +54,12 @@ vec3 light_from(vec3 L, vec3 lightColor, vec3 color) {
     return lightColor * (color * diffuseStrength * diffuse + specularStrength * specular);
 }
 
-vec3 light_from_lamp(vec3 lampPosition, vec3 color) {
+vec3 light_from_lamp(vec3 lampPosition, vec3 lampColor, vec3 color) {
     vec3 toLamp = lampPosition - vWorldPosition;
     float distance = length(toLamp);
     float attenuation = 1.0 / (1.0 + lampFalloff * distance * distance);
 
-    return attenuation * light_from(normalize(toLamp), uLampColor, color);
+    return attenuation * light_from(normalize(toLamp), lampColor, color);
 }
 
 vec3 light_from_spot(int i, vec3 color) {
@@ -80,7 +84,10 @@ void main() {
     vec3 result = color * uAmbientColor;
     result += light_from(normalize(uSunDirection), uSunColor, color);
     for (int i = 0; i < LAMP_COUNT; i++) {
-        result += light_from_lamp(uLampPositions[i], color);
+        result += light_from_lamp(uLampPositions[i], uLampColor, color);
+    }
+    for (int i = 0; i < STREET_LAMP_COUNT; i++) {
+        result += light_from_lamp(uStreetLampPositions[i], uStreetLampColor, color);
     }
     for (int i = 0; i < SPOT_COUNT; i++) {
         result += light_from_spot(i, color);

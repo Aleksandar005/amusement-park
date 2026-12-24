@@ -9,6 +9,7 @@ public:
     void update(float delta_time);
 
     glm::vec3 sky_color() const;
+    glm::vec3 street_lamp_color() const;
     void send_to(const Shader& shader) const;
 
 private:

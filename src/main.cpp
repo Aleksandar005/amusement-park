@@ -13,6 +13,7 @@
 #include "scene/ground.h"
 #include "scene/lighting.h"
 #include "scene/spotlights.h"
+#include "scene/street_lamps.h"
 
 static void on_glfw_error(int code, const char* message) {
     printf("GLFW error %d: %s\n", code, message);
@@ -71,6 +72,7 @@ int main() {
     Ground ground;
     Fence fence;
     Benches benches;
+    StreetLamps street_lamps;
     Carousel carousel(glm::vec3(0.0f, -0.5f, 0.0f));
     float last_time = (float)glfwGetTime();
 
@@ -109,10 +111,12 @@ int main() {
         lighting.send_to(shader);
         carousel.send_lamps_to(shader);
         spotlights.send_to(shader);
+        street_lamps.send_to(shader, lighting.street_lamp_color());
 
         ground.draw(shader, cube);
         fence.draw(shader, cube);
         benches.draw(shader, cube);
+        street_lamps.draw(shader, cube, lighting.street_lamp_color());
         carousel.draw(shader, cube);
         spotlights.draw(shader, cube);
 
