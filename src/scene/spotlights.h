@@ -3,7 +3,6 @@
 #include "graphics/shader.h"
 #include "graphics/mesh.h"
 
-// Colored spotlights around the carousel, all pointed at its center
 class Spotlights {
 public:
     void toggle();

@@ -15,5 +15,5 @@ public:
 private:
     bool is_night = false;
     bool lamps_on = false;
-    float night = 0.0f; // 0 = day, 1 = night, in between while changing
+    float night = 0.0f; // 0 = dan, 1 = noc
 };

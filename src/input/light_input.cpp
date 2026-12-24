@@ -1,6 +1,6 @@
 #include "light_input.h"
 
-// True only in the frame when the key goes down, not while it is held
+// Da se svetlo ne pali i gasi stalno dok se taster drzi
 static bool just_pressed(GLFWwindow* window, int key, bool& was_pressed) {
     bool pressed = glfwGetKey(window, key) == GLFW_PRESS;
     bool result = pressed && !was_pressed;

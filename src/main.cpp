@@ -19,7 +19,6 @@ static void on_glfw_error(int code, const char* message) {
     printf("GLFW error %d: %s\n", code, message);
 }
 
-// Opens the window and loads OpenGL, returns NULL if something fails
 static GLFWwindow* create_window() {
     glfwSetErrorCallback(on_glfw_error);
 
@@ -32,7 +31,7 @@ static GLFWwindow* create_window() {
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
 #ifdef __APPLE__
-    glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE); // required on macOS
+    glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE); // bez ovoga ne radi na Mac-u
 #endif
 
     GLFWwindow* window = glfwCreateWindow(1280, 720, "Amusement Park", NULL, NULL);
@@ -89,14 +88,12 @@ int main() {
         float delta_time = time - last_time;
         last_time = time;
 
-        // Update
         handle_camera_input(window, camera, delta_time);
         handle_light_input(window, lighting, spotlights);
         lighting.update(delta_time);
         camera.update(delta_time);
         carousel.update(delta_time);
 
-        // Draw
         int width, height;
         glfwGetFramebufferSize(window, &width, &height);
         glViewport(0, 0, width, height);

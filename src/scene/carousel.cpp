@@ -4,15 +4,14 @@
 #include <string>
 
 static const int SEAT_COUNT = 6;
-static const float SEAT_RADIUS = 1.5f; // distance from the center
+static const float SEAT_RADIUS = 1.5f;
 static const float SEAT_HEIGHT = 1.0f;
-static const float BOB_HEIGHT = 0.25f; // how far seats move up and down
-static const float HORSE_SIZE = 1.2f; // length from nose to tail
+static const float BOB_HEIGHT = 0.25f; // koliko konji idu gore-dole
+static const float HORSE_SIZE = 1.2f;
 static const float LAMP_SIZE = 0.12f;
 static const glm::vec3 UP(0.0f, 1.0f, 0.0f);
 
-// Lamps hang below the edge of the roof: in the corners and between them
-static const int LAMP_COUNT = 8; // same number as in basic.frag
+static const int LAMP_COUNT = 8; // mora isto i u basic.frag
 static const glm::vec3 LAMPS[LAMP_COUNT] = {
     glm::vec3(-2.1f, 2.54f, -2.1f),
     glm::vec3( 0.0f, 2.54f, -2.1f),
@@ -49,7 +48,7 @@ void Carousel::send_lamps_to(const Shader& shader) const {
     glm::mat4 rotor = rotor_matrix();
 
     for (int i = 0; i < LAMP_COUNT; i++) {
-        // The lamp spins with the roof, the shader needs its place in the world
+        // Lampice se vrte sa krovom, pa se racuna gde su sada u svetu
         glm::vec3 world_position = glm::vec3(rotor * glm::vec4(LAMPS[i], 1.0f));
         std::string name = "uLampPositions[" + std::to_string(i) + "]";
         shader.set_vec3(name.c_str(), world_position);
@@ -57,16 +56,16 @@ void Carousel::send_lamps_to(const Shader& shader) const {
 }
 
 void Carousel::draw(const Shader& shader, const Mesh& cube) const {
-    // Level 1: the whole ride, placed in the world
+    // 1. cela vrteska
     glm::mat4 base = glm::translate(glm::mat4(1.0f), position);
     draw_pillar(shader, cube, base);
 
-    // Level 2: everything that spins, relative to the base
+    // 2. ono sto se vrti
     glm::mat4 rotor = rotor_matrix();
     draw_platform_and_roof(shader, cube, rotor);
     draw_lamps(shader, cube, rotor);
 
-    // Level 3: seats, relative to the rotor
+    // 3. konji, vrte se zajedno sa platformom
     for (int i = 0; i < SEAT_COUNT; i++) {
         draw_seat(shader, cube, rotor, i);
     }
@@ -99,16 +98,14 @@ void Carousel::draw_platform_and_roof(const Shader& shader, const Mesh& cube, co
 }
 
 void Carousel::draw_seat(const Shader& shader, const Mesh& cube, const glm::mat4& rotor, int index) const {
-    // Seats are evenly spread around the circle
     float seat_angle = glm::radians(360.0f / SEAT_COUNT * index);
     glm::mat4 arm = glm::rotate(rotor, seat_angle, UP);
 
-    // Thin pole from the platform to the roof
     glm::mat4 pole = glm::translate(arm, glm::vec3(SEAT_RADIUS, 1.4f, 0.0f));
     pole = glm::scale(pole, glm::vec3(0.05f, 2.4f, 0.05f));
     cube.draw(shader, pole, glm::vec3(0.8f, 0.8f, 0.8f));
 
-    // Horse slides up and down the pole, every horse a bit out of step
+    // + index da ne idu svi konji gore-dole u isto vreme
     float bob = BOB_HEIGHT * sin(angle * 3.0f + index);
     glm::mat4 seat = glm::translate(arm, glm::vec3(SEAT_RADIUS, SEAT_HEIGHT + bob, 0.0f));
     seat = glm::scale(seat, glm::vec3(HORSE_SIZE));

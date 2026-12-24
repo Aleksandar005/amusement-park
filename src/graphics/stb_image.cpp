@@ -1,3 +1,3 @@
-// stb_image is a header-only library, its code is compiled only in this file
+// Ovaj define sme da bude samo u jednom .cpp fajlu
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>

@@ -2,24 +2,22 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <string>
 
-static const int STREET_LAMP_COUNT = 4; // same number as in basic.frag
-static const float LAMP_ANGLES[STREET_LAMP_COUNT] = { 25.0f, 155.0f, 205.0f, 335.0f }; // the entrance is at 0
-static const float LAMP_RADIUS = 4.2f; // distance from the center
+static const int STREET_LAMP_COUNT = 4; // mora isto i u basic.frag
+static const float LAMP_ANGLES[STREET_LAMP_COUNT] = { 25.0f, 155.0f, 205.0f, 335.0f };
+static const float LAMP_RADIUS = 4.2f;
 static const float POST_HEIGHT = 2.0f;
 static const float BULB_SIZE = 0.24f;
-static const float LAMP_POWER = 3.0f; // brightness of the light around the lamp
-static const float GROUND_HEIGHT = -0.5f; // top of the grass
+static const float LAMP_POWER = 3.0f; // jacina svetla
+static const float GROUND_HEIGHT = -0.5f;
 static const glm::vec3 UP(0.0f, 1.0f, 0.0f);
 static const glm::vec3 DARK_GRAY(0.25f, 0.25f, 0.28f);
 static const glm::vec3 GLASS(0.9f, 0.88f, 0.8f);
 
-// The place on the grass where one lamp stands
 static glm::mat4 lamp_matrix(int index) {
     glm::mat4 lamp = glm::rotate(glm::mat4(1.0f), glm::radians(LAMP_ANGLES[index]), UP);
     return glm::translate(lamp, glm::vec3(0.0f, GROUND_HEIGHT, LAMP_RADIUS));
 }
 
-// Center of the bulb, relative to the lamp
 static glm::vec3 bulb_center() {
     return glm::vec3(0.0f, POST_HEIGHT + BULB_SIZE / 2.0f, 0.0f);
 }
@@ -50,7 +48,6 @@ void StreetLamps::draw(const Shader& shader, const Mesh& cube, const glm::vec3& 
         cap = glm::scale(cap, glm::vec3(0.34f, 0.06f, 0.34f));
         cube.draw(shader, cap, DARK_GRAY);
 
-        // The bulb glows on its own, like the glass of a spotlight
         glm::mat4 bulb = glm::translate(lamp, bulb_center());
         bulb = glm::scale(bulb, glm::vec3(BULB_SIZE));
         shader.set_vec3("uGlowColor", light_color);

@@ -1,17 +1,17 @@
 #include "lighting.h"
 
-static const float CHANGE_SPEED = 0.5f; // the change takes 2 seconds
+static const float CHANGE_SPEED = 0.5f; // od dana do noci za 2 sekunde
 
 static const glm::vec3 DAY_SKY(0.53f, 0.81f, 0.92f);
 static const glm::vec3 DAY_AMBIENT(0.4f, 0.4f, 0.4f);
 static const glm::vec3 SUN_COLOR(1.0f, 0.95f, 0.85f);
-static const glm::vec3 SUN_DIRECTION(0.5f, 0.8f, 0.6f); // from the scene to the sun
+static const glm::vec3 SUN_DIRECTION(0.5f, 0.8f, 0.6f); // smer ka suncu
 
 static const glm::vec3 NIGHT_SKY(0.02f, 0.03f, 0.08f);
 static const glm::vec3 NIGHT_AMBIENT(0.12f, 0.14f, 0.25f);
 static const glm::vec3 MOON_COLOR(0.25f, 0.3f, 0.5f);
 static const glm::vec3 MOON_DIRECTION(-0.6f, 0.7f, 0.4f);
-static const glm::vec3 LAMP_COLOR(1.0f, 0.75f, 0.4f); // warm yellow
+static const glm::vec3 LAMP_COLOR(1.0f, 0.75f, 0.4f);
 static const glm::vec3 STREET_LAMP_COLOR(1.0f, 0.85f, 0.6f);
 
 void Lighting::toggle_night() {
@@ -35,7 +35,6 @@ glm::vec3 Lighting::sky_color() const {
     return glm::mix(DAY_SKY, NIGHT_SKY, night);
 }
 
-// Street lamps slowly turn on as the night comes
 glm::vec3 Lighting::street_lamp_color() const {
     return STREET_LAMP_COLOR * night;
 }

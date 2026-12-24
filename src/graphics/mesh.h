@@ -10,7 +10,6 @@ public:
     void create_cube();
     void load_obj(const char* filename);
 
-    // One color, or a texture repeated uv_scale times
     void draw(const Shader& shader, const glm::mat4& model, const glm::vec3& color) const;
     void draw(const Shader& shader, const glm::mat4& model, const Texture& texture, const glm::vec2& uv_scale) const;
     void destroy();

@@ -10,41 +10,39 @@ uniform sampler2D uImage;
 uniform bool uTextured;
 uniform vec3 uCameraPosition;
 uniform vec3 uAmbientColor;
-uniform vec3 uSunColor; // sun during the day, moon at night
-uniform vec3 uSunDirection; // from the surface to the sun
+uniform vec3 uSunColor;
+uniform vec3 uSunDirection; // smer ka suncu
 
 const int LAMP_COUNT = 8;
 uniform vec3 uLampPositions[LAMP_COUNT];
-uniform vec3 uLampColor; // black when the lamps are off
-uniform bool uIsLamp; // true while drawing the lamps themselves
+uniform vec3 uLampColor; // crna = ugasene
+uniform bool uIsLamp;
 
 const int STREET_LAMP_COUNT = 4;
 uniform vec3 uStreetLampPositions[STREET_LAMP_COUNT];
-uniform vec3 uStreetLampColor; // black during the day
+uniform vec3 uStreetLampColor; // crna = ugasene
 
 const int SPOT_COUNT = 4;
 uniform vec3 uSpotPositions[SPOT_COUNT];
-uniform vec3 uSpotDirections[SPOT_COUNT]; // where each spotlight looks
-uniform vec3 uSpotColors[SPOT_COUNT]; // black when they are off
-uniform vec3 uGlowColor; // for the glass of spotlights and street lamps
+uniform vec3 uSpotDirections[SPOT_COUNT];
+uniform vec3 uSpotColors[SPOT_COUNT]; // crna = ugaseni
+uniform vec3 uGlowColor;
 
 const float diffuseStrength = 0.7;
 const float specularStrength = 0.3;
 const float shininess = 32.0;
-const float lampFalloff = 0.4; // bigger number, shorter reach
+const float lampFalloff = 0.4; // sto veci broj, to kraci domet
 const float spotFalloff = 0.02;
-const float spotInner = cos(radians(14.0)); // full light inside this angle
-const float spotOuter = cos(radians(22.0)); // no light outside this angle
+const float spotInner = cos(radians(14.0)); // do ovog ugla sija najjace
+const float spotOuter = cos(radians(22.0)); // preko ovog ugla ne sija
 
-// Diffuse and specular part of one light, L goes from the surface to the light
+// Difuzno + spekularno za jedno svetlo, L je smer ka svetlu
 vec3 light_from(vec3 L, vec3 lightColor, vec3 color) {
     vec3 N = normalize(vNormal);
     vec3 V = normalize(uCameraPosition - vWorldPosition);
 
-    // Diffuse: stronger when the surface faces the light
     float diffuse = max(dot(N, L), 0.0);
 
-    // Specular: strong when the reflected light goes into the camera
     float specular = 0.0;
     if (diffuse > 0.0) {
         vec3 R = reflect(-L, N);
@@ -68,7 +66,7 @@ vec3 light_from_spot(int i, vec3 color) {
     float attenuation = 1.0 / (1.0 + spotFalloff * distance * distance);
     vec3 L = normalize(toSpot);
 
-    // Cosine of the angle between the middle of the beam and this pixel
+    // Kosinus ugla od sredine snopa do ovog piksela
     float angleCos = dot(-L, uSpotDirections[i]);
     float cone = smoothstep(spotOuter, spotInner, angleCos);
 
@@ -93,7 +91,6 @@ void main() {
         result += light_from_spot(i, color);
     }
 
-    // A lamp is bright on its own, no matter where the light comes from
     if (uIsLamp) {
         result += uLampColor;
     }

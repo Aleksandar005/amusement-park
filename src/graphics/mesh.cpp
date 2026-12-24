@@ -5,52 +5,52 @@
 
 using namespace std;
 
-static const int FLOATS_PER_VERTEX = 8; // position 3, UV 2, normal 3
+static const int FLOATS_PER_VERTEX = 8; // pozicija 3, UV 2, normala 3
 
 void Mesh::create_cube() {
-    // Every face has its own 4 corners, because UV and normal are different on each face
+    // 4 temena po strani, jer svaka strana ima svoju normalu i UV
     vector<float> vertices = {
-        // x, y, z            u, v         normal
-        // front
+        // x, y, z            u, v         normala
+        // napred
         -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,  0.0f,  0.0f,  1.0f,
          0.5f, -0.5f,  0.5f,  1.0f, 0.0f,  0.0f,  0.0f,  1.0f,
          0.5f,  0.5f,  0.5f,  1.0f, 1.0f,  0.0f,  0.0f,  1.0f,
         -0.5f,  0.5f,  0.5f,  0.0f, 1.0f,  0.0f,  0.0f,  1.0f,
-        // back
+        // nazad
          0.5f, -0.5f, -0.5f,  0.0f, 0.0f,  0.0f,  0.0f, -1.0f,
         -0.5f, -0.5f, -0.5f,  1.0f, 0.0f,  0.0f,  0.0f, -1.0f,
         -0.5f,  0.5f, -0.5f,  1.0f, 1.0f,  0.0f,  0.0f, -1.0f,
          0.5f,  0.5f, -0.5f,  0.0f, 1.0f,  0.0f,  0.0f, -1.0f,
-        // left
+        // levo
         -0.5f, -0.5f, -0.5f,  0.0f, 0.0f, -1.0f,  0.0f,  0.0f,
         -0.5f, -0.5f,  0.5f,  1.0f, 0.0f, -1.0f,  0.0f,  0.0f,
         -0.5f,  0.5f,  0.5f,  1.0f, 1.0f, -1.0f,  0.0f,  0.0f,
         -0.5f,  0.5f, -0.5f,  0.0f, 1.0f, -1.0f,  0.0f,  0.0f,
-        // right
+        // desno
          0.5f, -0.5f,  0.5f,  0.0f, 0.0f,  1.0f,  0.0f,  0.0f,
          0.5f, -0.5f, -0.5f,  1.0f, 0.0f,  1.0f,  0.0f,  0.0f,
          0.5f,  0.5f, -0.5f,  1.0f, 1.0f,  1.0f,  0.0f,  0.0f,
          0.5f,  0.5f,  0.5f,  0.0f, 1.0f,  1.0f,  0.0f,  0.0f,
-        // top
+        // gore
         -0.5f,  0.5f,  0.5f,  0.0f, 0.0f,  0.0f,  1.0f,  0.0f,
          0.5f,  0.5f,  0.5f,  1.0f, 0.0f,  0.0f,  1.0f,  0.0f,
          0.5f,  0.5f, -0.5f,  1.0f, 1.0f,  0.0f,  1.0f,  0.0f,
         -0.5f,  0.5f, -0.5f,  0.0f, 1.0f,  0.0f,  1.0f,  0.0f,
-        // bottom
+        // dole
         -0.5f, -0.5f, -0.5f,  0.0f, 0.0f,  0.0f, -1.0f,  0.0f,
          0.5f, -0.5f, -0.5f,  1.0f, 0.0f,  0.0f, -1.0f,  0.0f,
          0.5f, -0.5f,  0.5f,  1.0f, 1.0f,  0.0f, -1.0f,  0.0f,
         -0.5f, -0.5f,  0.5f,  0.0f, 1.0f,  0.0f, -1.0f,  0.0f
     };
 
-    // Two triangles per face, counter-clockwise when looking at the face from outside
+    // Svaka strana su 2 trougla, suprotno od kazaljke na satu
     vector<unsigned int> indices = {
-         0,  1,  2,   0,  2,  3,  // front
-         4,  5,  6,   4,  6,  7,  // back
-         8,  9, 10,   8, 10, 11,  // left
-        12, 13, 14,  12, 14, 15,  // right
-        16, 17, 18,  16, 18, 19,  // top
-        20, 21, 22,  20, 22, 23   // bottom
+         0,  1,  2,   0,  2,  3,
+         4,  5,  6,   4,  6,  7,
+         8,  9, 10,   8, 10, 11,
+        12, 13, 14,  12, 14, 15,
+        16, 17, 18,  16, 18, 19,
+        20, 21, 22,  20, 22, 23
     };
 
     upload(vertices, indices);
@@ -59,7 +59,7 @@ void Mesh::create_cube() {
 void Mesh::load_obj(const char* filename) {
     string path = string(ASSET_DIR) + "/models/" + filename;
 
-    tinyobj::attrib_t attrib; // all positions, UVs and normals from the file
+    tinyobj::attrib_t attrib;
     vector<tinyobj::shape_t> shapes;
     vector<tinyobj::material_t> materials;
     string warning, error;
@@ -108,15 +108,12 @@ void Mesh::upload(const vector<float>& vertices, const vector<unsigned int>& ind
 
     int stride = FLOATS_PER_VERTEX * sizeof(float);
 
-    // Position: first 3 floats of every vertex
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, stride, (void*)0);
     glEnableVertexAttribArray(0);
 
-    // UV: 2 floats after the position
     glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, stride, (void*)(3 * sizeof(float)));
     glEnableVertexAttribArray(1);
 
-    // Normal: 3 floats after the UV
     glVertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE, stride, (void*)(5 * sizeof(float)));
     glEnableVertexAttribArray(2);
 }
@@ -131,7 +128,7 @@ void Mesh::draw(const Shader& shader, const glm::mat4& model, const glm::vec3& c
 
 void Mesh::draw(const Shader& shader, const glm::mat4& model, const Texture& texture, const glm::vec2& uv_scale) const {
     shader.set_mat4("uModel", model);
-    shader.set_vec3("uColor", glm::vec3(1.0f)); // white keeps the image colors
+    shader.set_vec3("uColor", glm::vec3(1.0f));
     shader.set_vec2("uUVScale", uv_scale);
     shader.set_int("uTextured", 1);
     texture.bind();

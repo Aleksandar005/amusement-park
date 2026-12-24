@@ -3,11 +3,11 @@
 
 class Camera {
 public:
-    glm::vec3 target = glm::vec3(0.0f, 1.0f, 0.0f); // point the camera looks at
-    float yaw = 0.0f; // angle around the target, in degrees
-    float pitch = 20.0f; // height angle, in degrees
-    float distance = 9.0f; // how far the camera is from the target
-    float fov = 60.0f; // vertical field of view in degrees
+    glm::vec3 target = glm::vec3(0.0f, 1.0f, 0.0f);
+    float yaw = 0.0f; // levo-desno, u stepenima
+    float pitch = 20.0f; // gore-dole, u stepenima
+    float distance = 9.0f;
+    float fov = 60.0f;
 
     void rotate(float yaw_change, float pitch_change);
     void zoom(float amount);
@@ -20,7 +20,7 @@ public:
     glm::mat4 projection_matrix(float aspect) const;
 
 private:
-    // Where the camera is heading, update() slowly moves it there
+    // Gde kamera treba da stigne, update() je polako vodi tamo
     glm::vec3 goal_target = target;
     float goal_yaw = yaw;
     float goal_pitch = pitch;

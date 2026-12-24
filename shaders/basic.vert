@@ -23,6 +23,6 @@ void main() {
     vColor = uColor;
     vUV = aUV * uUVScale;
 
-    // Rotate the normal together with the object, but ignore its scale
+    // Normala mora da se okrece sa objektom, a skaliranje ne sme da je pokvari
     vNormal = mat3(transpose(inverse(uModel))) * aNormal;
 }

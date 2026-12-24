@@ -4,7 +4,6 @@
 #include "graphics/mesh.h"
 #include "graphics/texture.h"
 
-// Wooden benches outside the fence, all turned to the carousel
 class Benches {
 public:
     Benches();

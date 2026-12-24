@@ -7,8 +7,8 @@
 class Carousel {
 public:
     glm::vec3 position;
-    float angle = 0.0f;  // current rotation in radians
-    float speed = 0.8f;  // radians per second
+    float angle = 0.0f;  // u radijanima
+    float speed = 0.8f;  // radijani po sekundi
 
     Carousel(glm::vec3 position);
 
