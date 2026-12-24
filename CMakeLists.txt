@@ -30,7 +30,8 @@ add_executable(amusement_park
         src/input/light_input.cpp
         src/scene/lighting.cpp
         src/scene/spotlights.cpp
-        src/scene/fence.cpp)
+        src/scene/fence.cpp
+        src/scene/benches.cpp)
 
 # GLM and stb are header-only, so we only add their include paths
 target_include_directories(amusement_park PRIVATE src external/glm external/stb external/tinyobjloader)
