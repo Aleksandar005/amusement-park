@@ -96,6 +96,9 @@ int main() {
 
         int width, height;
         glfwGetFramebufferSize(window, &width, &height);
+        if (height == 0) {
+            continue; // prozor je minimizovan
+        }
         glViewport(0, 0, width, height);
         glm::vec3 sky = lighting.sky_color();
         glClearColor(sky.r, sky.g, sky.b, 1.0f);
