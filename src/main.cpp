@@ -8,6 +8,7 @@
 #include "input/camera_input.h"
 #include "input/light_input.h"
 #include "scene/carousel.h"
+#include "scene/fence.h"
 #include "scene/ground.h"
 #include "scene/lighting.h"
 #include "scene/spotlights.h"
@@ -67,6 +68,7 @@ int main() {
     Lighting lighting;
     Spotlights spotlights;
     Ground ground;
+    Fence fence;
     Carousel carousel(glm::vec3(0.0f, -0.5f, 0.0f));
     float last_time = (float)glfwGetTime();
 
@@ -107,6 +109,7 @@ int main() {
         spotlights.send_to(shader);
 
         ground.draw(shader, cube);
+        fence.draw(shader, cube);
         carousel.draw(shader, cube);
         spotlights.draw(shader, cube);
 
